@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cognati Aliança de Ouro — Joalheria em Surubim-PE</title>
+<meta name="description" content="Cognati Aliança de Ouro: alianças, relógios e acessórios em ouro. Joalheria e relojoaria em Surubim-PE, 50 anos de tradição.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<section class="hero-full">
+  <div class="hero-full-bg"><svg class="hero-full-icon"><use href="icons.svg#ic-alianca"></use></svg></div>
+  <div class="hero-full-content">
+    <p class="eyebrow">50 anos de tradição</p>
+    <h1>UM AMOR QUE SE <em>ENTRELAÇA</em><br>EM OURO.</h1>
+    <p>Alianças, relógios e acessórios em ouro — joalheria e relojoaria em Surubim-PE, feita para marcar os momentos mais importantes da sua vida.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="todas.html">Ver catálogo completo</a>
+      <a class="btn btn-ghost" data-whats="Olá! Quero saber mais sobre as alianças da Cognati.">Falar no WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<div class="trust-strip">
+  <div><div class="num grad-text">50</div><div class="lbl">anos de tradição</div></div>
+  <div><div class="num grad-text">17.6K</div><div class="lbl">seguidores no Instagram</div></div>
+  <div><div class="num grad-text">18k</div><div class="lbl">e 416 · ouro de verdade</div></div>
+  <div><div class="num grad-text">100%</div><div class="lbl">procedência garantida</div></div>
+</div>
+
+<section class="section" style="padding-top:20px">
+  <div class="section-head reveal">
+    <div><p class="eyebrow" style="justify-content:flex-start">Seleção</p><h2>Novidades da Cognati</h2></div>
+    <a href="todas.html" class="link-more">Ver catálogo completo →</a>
+  </div>
+  <div class="product-grid" id="featuredGrid"></div>
+</section>
+
+<section class="section">
+  <div class="section-head reveal">
+    <div><p class="eyebrow" style="justify-content:flex-start">Catálogo</p><h2>Compre por categoria</h2></div>
+  </div>
+  <div class="cat-scroll">
+    <a class="cat-card reveal" href="aliancas.html">
+      <svg class="cat-icon"><use href="icons.svg#ic-alianca"></use></svg>
+      <span class="cat-count">Compromisso &amp; casamento</span>
+      <h3>Alianças</h3>
+      <span class="cat-go">Ver todas →</span>
+    </a>
+    <a class="cat-card reveal" href="relogios.html">
+      <svg class="cat-icon"><use href="icons.svg#ic-relogio"></use></svg>
+      <span class="cat-count">Femininos &amp; masculinos</span>
+      <h3>Relógios</h3>
+      <span class="cat-go">Ver todos →</span>
+    </a>
+    <a class="cat-card reveal" href="colares.html">
+      <svg class="cat-icon"><use href="icons.svg#ic-colar"></use></svg>
+      <span class="cat-count">Colares &amp; pingentes</span>
+      <h3>Colares &amp; Acessórios</h3>
+      <span class="cat-go">Ver todos →</span>
+    </a>
+  </div>
+</section>
+
+<section class="manifesto">
+  <div class="manifesto-inner">
+    <h2 class="reveal">Joias feitas pra <em>durar uma vida inteira</em>.</h2>
+    <div class="manifesto-list">
+      <div class="manifesto-item reveal">
+        <span class="num">Tradição</span>
+        <h4>50 anos de história</h4>
+        <p>Meio século cuidando dos momentos mais importantes das famílias de Surubim e região.</p>
+      </div>
+      <div class="manifesto-item reveal">
+        <span class="num">Procedência</span>
+        <h4>Ouro 18k e 416 garantidos</h4>
+        <p>Todas as peças com procedência certificada — você sabe exatamente o que está levando.</p>
+      </div>
+      <div class="manifesto-item reveal">
+        <span class="num">Atendimento</span>
+        <h4>Do jeito que uma joia merece</h4>
+        <p>Atendimento próximo, sem pressa, pra você escolher a peça certa pro seu momento.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-strip">
+  <p class="eyebrow">Vai pedir em compromisso?</p>
+  <h2 class="reveal">A gente te ajuda a escolher <em>a aliança certa</em>.</h2>
+  <p>Atendimento personalizado, sem pressa — fala com a gente pelo WhatsApp.</p>
+  <a class="btn" data-whats="Olá! Vou pedir em compromisso e preciso de ajuda para escolher a aliança certa.">
+    <svg><use href="icons.svg#ic-whats"></use></svg>
+    Chamar no WhatsApp
+  </a>
+</section>
+
+<div id="site-footer"></div>
+
+<script src="main.js"></script>
+<script src="layout.js"></script>
+<script src="jewels.js"></script>
+<script>
+  mountLayout('home');
+  (async () => {
+    const grid = document.getElementById('featuredGrid');
+    grid.innerHTML = `<div class="empty-state">Carregando peças…</div>`;
+    const catalogo = await carregarCatalogo();
+    const destaques = [];
+    Object.keys(catalogo).forEach(key => {
+      catalogo[key].items.filter(p => p.nova).forEach(p => destaques.push({cat:key, p}));
+    });
+    grid.innerHTML = destaques.slice(0,8).map(d => productCardHTML(d.cat, d.p)).join('');
+    grid.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+  })();
+</script>
+</body>
+</html>

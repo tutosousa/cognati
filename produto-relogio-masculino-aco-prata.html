@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Relógio Masculino Aço Prata — Cognati Aliança de Ouro</title>
+<meta name="description" content="Relógio masculino robusto, caixa em aço inoxidável, resistente à água. Presença firme no pulso. R$ 519,00. Fale com a gente no WhatsApp.">
+<meta property="og:type" content="product">
+<meta property="og:title" content="Relógio Masculino Aço Prata — Cognati Aliança de Ouro">
+<meta property="og:description" content="Relógio masculino robusto, caixa em aço inoxidável, resistente à água. Presença firme no pulso. R$ 519,00.">
+<meta property="og:url" content="https://cognati.com.br/produto-relogio-masculino-aco-prata.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<p class="breadcrumb"><a href="index.html">Início</a> / <a href="relogios.html">Relógios</a> / Relógio Masculino Aço Prata</p>
+
+<section class="section" style="padding-top:30px">
+  <div class="product-detail">
+    <div class="product-detail-media" id="mediaBox">
+      <svg style="width:34%;color:var(--gold)"><use href="icons.svg#ic-relogio"></use></svg>
+    </div>
+    <div class="product-detail-info">
+      <p class="eyebrow" style="justify-content:flex-start">Relógios</p>
+      <h1>Relógio Masculino Aço Prata</h1>
+      <p class="product-detail-desc">Relógio masculino robusto, caixa em aço inoxidável, resistente à água. Presença firme no pulso.</p>
+      <div class="price-block">R$ 519,00</div>
+      <div class="spec-table">
+        <div><div class="k">Material</div><div class="v">Aço inoxidável</div></div>
+        <div><div class="k">Peso / medida</div><div class="v">—</div></div>
+        <div><div class="k">Gênero</div><div class="v">Masculino</div></div>
+        <div><div class="k">Categoria</div><div class="v">Relógios</div></div>
+      </div>
+      <a class="btn btn-primary" data-whats="Olá! Tenho interesse nesta peça da Cognati:
+Relógio Masculino Aço Prata - R$ 519,00
+https://cognati.com.br/produto-relogio-masculino-aco-prata.html
+
+Ainda está disponível?" style="margin-top:26px">
+        <svg><use href="icons.svg#ic-whats"></use></svg>
+        Comprar no WhatsApp
+      </a>
+      <div style="margin-top:16px"><a class="link-more" href="relogios.html">← Voltar para Relógios</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-strip">
+  <p class="eyebrow">Não é bem essa a peça?</p>
+  <h2 class="reveal">Veja mais opções de <em>relógios</em> no catálogo.</h2>
+  <a class="btn" href="relogios.html">Ver relógios</a>
+</section>
+
+<div id="site-footer"></div>
+
+<script src="main.js"></script>
+<script src="layout.js"></script>
+<script src="jewels.js"></script>
+<script>
+  mountLayout('relogios');
+  document.querySelectorAll('[data-whats]').forEach(a => {
+    a.href = whatsLink(a.getAttribute('data-whats'));
+    a.target = '_blank'; a.rel = 'noopener';
+  });
+
+  // Atualiza esta página com dados ao vivo do catálogo (preço e foto),
+  // caso a peça tenha sido editada depois pelo painel administrativo.
+  buscarProdutoPorSlug('relogio-masculino-aco-prata').then(encontrado => {
+    if(!encontrado) return;
+    const p = encontrado.p;
+    if(p.foto){
+      document.getElementById('mediaBox').innerHTML =
+        `<img src="${p.foto}" alt="${p.nome}" style="width:100%;height:100%;object-fit:cover">`;
+    }
+    document.querySelectorAll('.price-block').forEach(el => {
+      el.textContent = 'R$ ' + fmtPreco(p.preco);
+    });
+  });
+</script>
+</body>
+</html>

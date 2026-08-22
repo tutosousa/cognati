@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Par de Alianças Diamantadas — Cognati Aliança de Ouro</title>
+<meta name="description" content="Par de alianças com acabamento diamantado, brilho intenso. Vendido em par, para os dois lados da história. R$ 3.490,00. Fale com a gente no WhatsApp.">
+<meta property="og:type" content="product">
+<meta property="og:title" content="Par de Alianças Diamantadas — Cognati Aliança de Ouro">
+<meta property="og:description" content="Par de alianças com acabamento diamantado, brilho intenso. Vendido em par, para os dois lados da história. R$ 3.490,00.">
+<meta property="og:url" content="https://cognati.com.br/produto-par-aliancas-diamantadas.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<p class="breadcrumb"><a href="index.html">Início</a> / <a href="aliancas.html">Alianças</a> / Par de Alianças Diamantadas</p>
+
+<section class="section" style="padding-top:30px">
+  <div class="product-detail">
+    <div class="product-detail-media" id="mediaBox">
+      <svg style="width:34%;color:var(--gold)"><use href="icons.svg#ic-alianca"></use></svg>
+    </div>
+    <div class="product-detail-info">
+      <p class="eyebrow" style="justify-content:flex-start">Alianças</p>
+      <h1>Par de Alianças Diamantadas</h1>
+      <p class="product-detail-desc">Par de alianças com acabamento diamantado, brilho intenso. Vendido em par, para os dois lados da história.</p>
+      <div class="price-block">R$ 3.490,00</div>
+      <div class="spec-table">
+        <div><div class="k">Material</div><div class="v">Ouro 18k</div></div>
+        <div><div class="k">Peso / medida</div><div class="v">Preço do par</div></div>
+        <div><div class="k">Gênero</div><div class="v">Casal</div></div>
+        <div><div class="k">Categoria</div><div class="v">Alianças</div></div>
+      </div>
+      <a class="btn btn-primary" data-whats="Olá! Tenho interesse nesta peça da Cognati:
+Par de Alianças Diamantadas - R$ 3.490,00
+https://cognati.com.br/produto-par-aliancas-diamantadas.html
+
+Ainda está disponível?" style="margin-top:26px">
+        <svg><use href="icons.svg#ic-whats"></use></svg>
+        Comprar no WhatsApp
+      </a>
+      <div style="margin-top:16px"><a class="link-more" href="aliancas.html">← Voltar para Alianças</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-strip">
+  <p class="eyebrow">Não é bem essa a peça?</p>
+  <h2 class="reveal">Veja mais opções de <em>alianças</em> no catálogo.</h2>
+  <a class="btn" href="aliancas.html">Ver alianças</a>
+</section>
+
+<div id="site-footer"></div>
+
+<script src="main.js"></script>
+<script src="layout.js"></script>
+<script src="jewels.js"></script>
+<script>
+  mountLayout('aliancas');
+  document.querySelectorAll('[data-whats]').forEach(a => {
+    a.href = whatsLink(a.getAttribute('data-whats'));
+    a.target = '_blank'; a.rel = 'noopener';
+  });
+
+  // Atualiza esta página com dados ao vivo do catálogo (preço e foto),
+  // caso a peça tenha sido editada depois pelo painel administrativo.
+  buscarProdutoPorSlug('par-aliancas-diamantadas').then(encontrado => {
+    if(!encontrado) return;
+    const p = encontrado.p;
+    if(p.foto){
+      document.getElementById('mediaBox').innerHTML =
+        `<img src="${p.foto}" alt="${p.nome}" style="width:100%;height:100%;object-fit:cover">`;
+    }
+    document.querySelectorAll('.price-block').forEach(el => {
+      el.textContent = 'R$ ' + fmtPreco(p.preco);
+    });
+  });
+</script>
+</body>
+</html>

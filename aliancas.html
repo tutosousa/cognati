@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alianças — Cognati Aliança de Ouro</title>
+<meta name="description" content="Alianças de compromisso e casamento em ouro 18k e 416. Cognati Aliança de Ouro, Surubim-PE.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<p class="breadcrumb"><a href="index.html">Início</a> / Alianças</p>
+
+<section class="hero-full" style="padding:70px var(--gutter) 56px">
+  <div class="hero-full-content">
+    <p class="eyebrow">Categoria</p>
+    <h1 style="font-size:clamp(32px,5vw,50px)">Alianças</h1>
+    <p>Compromisso, casamento e pares diamantados — em ouro 18k ou 416, do jeito que você e sua história merecem.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="filters">
+    <span class="filters-label">Material:</span>
+    <button data-filter-cat="aliancas">Todas</button>
+  </div>
+  <div class="product-grid" id="grid"></div>
+</section>
+
+<section class="cta-strip">
+  <p class="eyebrow">Não sabe qual escolher?</p>
+  <h2 class="reveal">A gente te ajuda a encontrar <em>a aliança certa</em>.</h2>
+  <a class="btn" data-whats="Olá! Estou vendo a categoria Alianças no site e preciso de ajuda para escolher.">Chamar no WhatsApp</a>
+</section>
+
+<div id="site-footer"></div>
+
+<script src="main.js"></script>
+<script src="layout.js"></script>
+<script src="jewels.js"></script>
+<script>
+  mountLayout('aliancas');
+  initCategoryPage('aliancas', 'grid');
+</script>
+</body>
+</html>
